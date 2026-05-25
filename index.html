@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>✨ Maafin Aku, Yuk? ✨</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at 10% 30%, #ffb7c5, #ff6a88, #ff3b6f);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    position: relative;
+    padding: 20px;
+}
+
+.particle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(255, 245, 245, 0.2);
+    backdrop-filter: blur(18px);
+    border-radius: 56px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 30px 50px rgba(0, 0, 0, 0.25), inset 0 1px 2px rgba(255,255,255,0.6);
+    padding: 30px 28px 40px;
+    text-align: center;
+    transition: all 0.4s ease;
+    z-index: 10;
+    animation: floatIn 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+@keyframes floatIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(40px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #fff9e0, #ffe6f0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom: 12px;
+    display: inline-block;
+    border-bottom: 3px dashed rgba(255,245,200,0.7);
+    padding-bottom: 8px;
+}
+
+.sub {
+    font-size: 0.9rem;
+    color: #fff0e0;
+    font-weight: 500;
+    margin-bottom: 28px;
+    background: rgba(0,0,0,0.2);
+    display: inline-block;
+    padding: 5px 18px;
+    border-radius: 40px;
+    backdrop-filter: blur(4px);
+}
+
+.input-group {
+    margin: 20px 0 10px;
+    position: relative;
+}
+
+input {
+    width: 100%;
+    padding: 16px 22px;
+    border: none;
+    outline: none;
+    border-radius: 60px;
+    background: rgba(255, 250, 240, 0.9);
+    color: #a13e5c;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: 0.25s;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+input:focus {
+    background: white;
+    box-shadow: 0 0 0 3px #ffb7c5, 0 8px 20px rgba(0,0,0,0.2);
+    transform: scale(1.02);
+}
+
+input::placeholder {
+    color: #db8ba6;
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+.btn-primary {
+    background: linear-gradient(95deg, #ffffff, #ffeef4);
+    border: none;
+    width: 100%;
+    padding: 14px;
+    border-radius: 60px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #e73c6b;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+    transform: scale(1.02);
+    background: linear-gradient(95deg, #fff6fa, #ffffff);
+    box-shadow: 0 18px 28px rgba(0,0,0,0.25);
+    color: #c72a58;
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.result-card {
+    margin-top: 32px;
+    background: rgba(255, 245, 240, 0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 48px;
+    padding: 22px 18px;
+    color: #3a1c29;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.65;
+    text-align: center;
+    border: 1px solid rgba(255,255,200,0.7);
+    transition: all 0.4s ease;
+    transform-origin: top;
+    box-shadow: 0 15px 25px -8px rgba(0,0,0,0.2);
+    word-break: break-word;
+}
+
+.result-card span {
+    font-size: 1.8rem;
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+    justify-content: center;
+}
+
+.btn-sm {
+    background: rgba(255,245,235,0.9);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 40px;
+    font-weight: 600;
+    color: #b9406a;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 0.85rem;
+    backdrop-filter: blur(4px);
+}
+
+.btn-sm:hover {
+    background: white;
+    transform: scale(0.96);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+}
+
+.btn-wa {
+    background: linear-gradient(95deg, #25D366, #128C7E);
+    color: white;
+    margin-top: 15px;
+    gap: 8px;
+}
+
+.btn-wa:hover {
+    background: linear-gradient(95deg, #20bd5a, #0e6b5f);
+    color: white;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -20px;
+    pointer-events: none;
+    font-size: 28px;
+    z-index: 999;
+    animation: loveFloat linear forwards;
+    filter: drop-shadow(0 0 4px rgba(255,80,120,0.6));
+}
+
+@keyframes loveFloat {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.9;
+    }
+    70% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.shine {
+    position: absolute;
+    top: -30%;
+    left: -30%;
+    width: 160%;
+    height: 160%;
+    background: radial-gradient(circle, rgba(255,255,200,0.3) 0%, rgba(255,255,255,0) 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes bounceSoft {
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-8px); }
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 25px 20px 32px;
+    }
+    h1 {
+        font-size: 2.5rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="shine"></div>
+    <h1>💌 MAAF 💌</h1>
+    <div class="sub">✨ tulus dari hati ke hati ✨</div>
+
+    <div class="input-group">
+        <input type="text" id="namaPerson" placeholder="contoh: Sayang, Beb, atau namamu..." autocomplete="off">
+    </div>
+
+    <button class="btn-primary" id="btnBukaPesan">
+        💖 Buka Kotak Maaf 💖
+    </button>
+
+    <button class="btn-primary btn-wa" id="btnKirimWA">
+        📱 Kirim ke WhatsApp 💚
+    </button>
+
+    <div id="resultArea" style="min-height: 160px;"></div>
+</div>
+
+<script>
+// Nomor WhatsApp tujuan
+const WA_NUMBER = "6285758690771"; // Format internasional tanpa tanda +
+
+let currentStatus = 'awaiting';
+let currentNama = '';
+let currentForgiveStatus = false;
+
+// Fungsi untuk mengirim ke WhatsApp
+function sendToWhatsApp() {
+    if (!currentNama || currentNama.trim() === "") {
+        showFloatingNotif("💛 Isi nama dulu ya sebelum kirim ke WA! 💛", "#ffe0e7");
+        createHeartShower(3);
+        return;
+    }
+    
+    let message = "";
+    const currentDate = new Date();
+    const dateStr = `${currentDate.getDate()}/${currentDate.getMonth()+1}/${currentDate.getFullYear()} ${currentDate.getHours()}:${currentDate.getMinutes()}`;
+    
+    if (currentForgiveStatus) {
+        // Sudah dimaafkan
+        message = `Halo *${currentNama}* 💕%0A%0A` +
+                  `Aku sudah memaafkan dan menerima permintaan maaf dari seseorang yang sayang banget sama aku! 💖%0A%0A` +
+                  `Pesan dari dia:%0A` +
+                  `"Terima kasih sudah memaafkanku, ${currentNama}. Aku berjanji akan jadi lebih baik lagi. Maafin semua salahku ya..."%0A%0A` +
+                  `✨ *Status: SUDAH DIMAAFKAN* ✨%0A` +
+                  `📅 ${dateStr}%0A%0A` +
+                  `🌸 Dikirim dari halaman permintaan maaf spesial 🌸`;
+    } else {
+        // Belum dimaafkan / masih proses
+        message = `Halo *${currentNama}* 💌%0A%0A` +
+                  `Seseorang mengirimkan permintaan maaf yang tulus buat kamu.%0A%0A` +
+                  `💔 *Pesan maaf:* %0A` +
+                  `"Maafin aku ya, ${currentNama}. Aku sadar aku salah dan pengen kita baik-baik lagi. Aku sayang banget sama kamu! 😢❤️"%0A%0A` +
+                  `📅 ${dateStr}%0A%0A` +
+                  `✨ Tolong buka hatinya untuk memaafkan ya... ✨`;
+    }
+    
+    const waUrl = `https://wa.me/${WA_NUMBER}?text=${message}`;
+    window.open(waUrl, '_blank');
+    showFloatingNotif("💚 Terbuka WhatsApp! Kirim pesan maafmu 💚", "#d4f1f9");
+    createExplosionHeart(15);
+}
+
+function tampilkanPesanAwal(nama) {
+    const resultDiv = document.getElementById('resultArea');
+    if(!nama || nama.trim() === "") {
+        showFloatingNotif("🤗 tulis nama dulu ya...", "#ffe0e7");
+        return false;
+    }
+    
+    currentNama = nama.trim();
+    currentStatus = 'pending';
+    currentForgiveStatus = false;
+    
+    resultDiv.innerHTML = `
+        <div class="result-card" style="animation: floatIn 0.5s ease;">
+            <span>🌸</span>
+            <div style="font-weight: 700; font-size: 1.2rem;">Halo, ${currentNama} 🌷</div>
+            <div style="margin: 14px 0 10px; font-size: 0.95rem;">
+            Aku benar-benar minta maaf atas segala sikap dan perkataan yang kurang mengenakkan.<br>
+            Jujur, aku sayang banget sama <strong>${currentNama}</strong>, dan aku gak mau kehilangan momen manis kita. 💔
+            </div>
+            <div style="background: #ffdfe8; border-radius: 48px; padding: 12px; margin: 12px 0 8px;">
+            🙏 "Maafin aku, yah? Aku janji bakal belajar jadi lebih baik. Kangen sama tawa dan hangatnya ${currentNama}."
+            </div>
+            <div class="action-buttons">
+                <button class="btn-sm" id="btnMaafin">❤️ Iya, aku maafin ❤️</button>
+                <button class="btn-sm" id="btnBelum">😢 Belum bisa maafin</button>
+            </div>
+            <div style="font-size: 12px; margin-top: 12px; opacity: 0.8;">* pilih salah satu ya 💌</div>
+        </div>
+    `;
+    
+    const btnMaafin = document.getElementById('btnMaafin');
+    const btnBelum = document.getElementById('btnBelum');
+    
+    if(btnMaafin) {
+        btnMaafin.addEventListener('click', () => handleForgive(true));
+    }
+    if(btnBelum) {
+        btnBelum.addEventListener('click', () => handleForgive(false));
+    }
+}
+
+function handleForgive(isForgiven) {
+    const resultDiv = document.getElementById('resultArea');
+    if(!currentNama) return;
+    
+    if(isForgiven) {
+        currentStatus = 'forgiven';
+        currentForgiveStatus = true;
+        
+        resultDiv.innerHTML = `
+            <div class="result-card" style="background: rgba(210, 245, 220, 0.9); border-left: 8px solid #ff80a5;">
+                <span>🎉💖🎉</span>
+                <div style="font-size: 1.4rem; font-weight: bold; margin: 8px 0;">TERIMA KASIH, ${currentNama.toUpperCase()}! ✨</div>
+                <div>❤️ Aku benar-benar lega dan bahagia. Kamu orang baik banget. ❤️</div>
+                <div style="margin: 12px 0;">🌸 Mulai sekarang, aku bakal jaga perasaanmu lebih baik. Janji! 🌸</div>
+                <div style="background: #fff1b5; border-radius: 32px; padding: 10px; margin-top: 6px;">
+                💞 "Cinta yang besar selalu dimulai dengan maaf yang tulus." 💞
+                </div>
+                <div style="margin-top: 16px; font-size: 2rem;">🥰🤗🥰</div>
+                <button class="btn-sm" id="resetButton" style="margin-top: 14px; background:#ffb7c5;">✨ Kirim Peluk Virtual ✨</button>
+                <button class="btn-sm" id="waAfterForgive" style="margin-top: 14px; margin-left: 8px; background:#25D366; color:white;">📱 Kabari via WA 💚</button>
+            </div>
+        `;
+        
+        createExplosionHeart(18);
+        playSuccessEffect();
+        
+        const resetBtn = document.getElementById('resetButton');
+        if(resetBtn) {
+            resetBtn.addEventListener('click', () => {
+                resetForm();
+                showFloatingNotif("💖 Ayo mulai lagi dengan senyum~ 💖", "#ffe0f0");
+            });
+        }
+        
+        const waAfterBtn = document.getElementById('waAfterForgive');
+        if(waAfterBtn) {
+            waAfterBtn.addEventListener('click', () => {
+                sendToWhatsApp();
+            });
+        }
+    } else {
+        currentForgiveStatus = false;
+        resultDiv.innerHTML = `
+            <div class="result-card" style="background: #fff0e0; border: 1px solid #ffb7b7;">
+                <span>😔💧</span>
+                <div><strong>${currentNama}</strong> masih kecewa ... wajar sih 😢</div>
+                <div style="margin: 12px 0;">Tapi aku gak akan menyerah! Aku mau buktiin kalau aku serius minta maaf.</div>
+                <div style="background: #ffe0e7; border-radius: 28px; padding: 12px;">
+                🧸 "Aku akan berusaha lebih mengerti, lebih sabar, dan lebih hadir buat ${currentNama}."
+                </div>
+                <div class="action-buttons" style="margin-top: 18px;">
+                    <button class="btn-sm" id="btnCobaUlang">💌 Maafin sekarang 💌</button>
+                    <button class="btn-sm" id="btnKirimBunga">🌻 Kirim maaf tambahan 🌻</button>
+                </div>
+                <button class="btn-sm" id="waNotYet" style="margin-top: 12px; background:#25D366; color:white; width:80%;">📱 Kirim pesan ke WhatsApp 📱</button>
+            </div>
+        `;
+        
+        const cobaUlang = document.getElementById('btnCobaUlang');
+        const kirimBunga = document.getElementById('btnKirimBunga');
+        const waNotYet = document.getElementById('waNotYet');
+        
+        if(cobaUlang) {
+            cobaUlang.addEventListener('click', () => {
+                handleForgive(true);
+                showFloatingNotif("💗 Akhirnya memaafkan dengan sepenuh hati! 💗", "#d4f1f9");
+            });
+        }
+        if(kirimBunga) {
+            kirimBunga.addEventListener('click', () => {
+                const extraMsg = document.createElement('div');
+                extraMsg.className = 'result-card';
+                extraMsg.style.marginTop = '12px';
+                extraMsg.style.padding = '12px';
+                extraMsg.style.background = '#ffefc0';
+                extraMsg.innerHTML = '🌹🌹 ' + currentNama + ', terima kasih masih memberi kesempatan. Kamu berharga banget! 🌹🌹';
+                resultDiv.appendChild(extraMsg);
+                createHeartShower(12);
+                setTimeout(() => {
+                    if(confirm(`${currentNama}, aku serius minta maaf. Maukah kamu maafkan aku sepenuhnya? 💖`)) {
+                        handleForgive(true);
+                    } else {
+                        showFloatingNotif("Aku akan coba lebih baik lagi...", "#ffc2d1");
+                    }
+                }, 800);
+            });
+        }
+        if(waNotYet) {
+            waNotYet.addEventListener('click', () => {
+                sendToWhatsApp();
+            });
+        }
+    }
+}
+
+function resetForm() {
+    const resultDiv = document.getElementById('resultArea');
+    const inputField = document.getElementById('namaPerson');
+    if(inputField) inputField.value = '';
+    resultDiv.innerHTML = '';
+    currentStatus = 'awaiting';
+    currentNama = '';
+    currentForgiveStatus = false;
+    showFloatingNotif("🌸 Siap mengirim maaf baru? Isi nama dulu ya~ 🌸", "#ffe6f0");
+}
+
+let heartInterval;
+function startFloatingHearts() {
+    if(heartInterval) clearInterval(heartInterval);
+    heartInterval = setInterval(() => {
+        createFloatingHeart();
+    }, 380);
+}
+
+function createFloatingHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'floating-heart';
+    const heartSymbols = ['❤️', '💖', '💗', '💓', '🌸', '🌺', '💕', '💞', '✨'];
+    heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+    const size = Math.random() * 20 + 20;
+    heart.style.fontSize = size + 'px';
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.animationDuration = Math.random() * 4 + 4 + 's';
+    heart.style.animationDelay = '0s';
+    document.body.appendChild(heart);
+    setTimeout(() => {
+        if(heart && heart.remove) heart.remove();
+    }, 5000);
+}
+
+function createExplosionHeart(count = 12) {
+    for(let i=0; i<count; i++) {
+        setTimeout(() => {
+            createFloatingHeart();
+        }, i * 70);
+    }
+}
+
+function createHeartShower(extra=10) {
+    for(let i=0; i<extra; i++) {
+        setTimeout(() => {
+            createFloatingHeart();
+        }, i * 100);
+    }
+}
+
+function showFloatingNotif(text, bgColor="#ffc0d0") {
+    const notif = document.createElement('div');
+    notif.innerText = text;
+    notif.style.position = 'fixed';
+    notif.style.bottom = '20px';
+    notif.style.left = '50%';
+    notif.style.transform = 'translateX(-50%)';
+    notif.style.backgroundColor = bgColor;
+    notif.style.color = '#a13055';
+    notif.style.padding = '8px 20px';
+    notif.style.borderRadius = '60px';
+    notif.style.fontWeight = 'bold';
+    notif.style.fontSize = '14px';
+    notif.style.zIndex = '9999';
+    notif.style.boxShadow = '0 5px 18px rgba(0,0,0,0.2)';
+    notif.style.backdropFilter = 'blur(8px)';
+    notif.style.border = '1px solid rgba(255,255,210,0.8)';
+    notif.style.fontFamily = 'inherit';
+    notif.style.pointerEvents = 'none';
+    document.body.appendChild(notif);
+    setTimeout(() => {
+        notif.style.opacity = '0';
+        notif.style.transition = '0.3s';
+        setTimeout(() => notif.remove(), 400);
+    }, 2000);
+}
+
+function playSuccessEffect() {
+    const btn = document.getElementById('btnBukaPesan');
+    if(btn) {
+        btn.style.transform = 'scale(0.98)';
+        setTimeout(() => btn.style.transform = '', 200);
+    }
+    const containerDiv = document.querySelector('.container');
+    if(containerDiv) {
+        containerDiv.style.transition = '0.2s';
+        containerDiv.style.boxShadow = '0 0 0 2px #ffddbb, 0 20px 35px rgba(0,0,0,0.3)';
+        setTimeout(() => containerDiv.style.boxShadow = '', 500);
+    }
+}
+
+document.getElementById('btnBukaPesan').addEventListener('click', () => {
+    const namaInput = document.getElementById('namaPerson').value;
+    if(!namaInput || namaInput.trim() === "") {
+        showFloatingNotif("Aduh, siapa yang mau minta maaf? tulis namanya dulu yaa 🤍", "#ffdbdb");
+        createHeartShower(3);
+        return;
+    }
+    tampilkanPesanAwal(namaInput);
+    createHeartShower(8);
+});
+
+document.getElementById('btnKirimWA').addEventListener('click', () => {
+    sendToWhatsApp();
+});
+
+startFloatingHearts();
+
+const namaField = document.getElementById('namaPerson');
+if(namaField) {
+    namaField.addEventListener('keypress', (e) => {
+        if(e.key === 'Enter') {
+            document.getElementById('btnBukaPesan').click();
+        }
+        createFloatingHeart();
+    });
+    namaField.addEventListener('focus', () => {
+        createHeartShower(2);
+    });
+}
+
+setInterval(() => {
+    if(document.hasFocus()) {
+        if(Math.random() > 0.65) createFloatingHeart();
+    }
+}, 1500);
+
+window.addEventListener('load', () => {
+    showFloatingNotif("💘 Hai! tulis nama spesialmu, klik tombol, dan kirim ke WA 💘", "#ffd9e6");
+    setTimeout(() => {
+        createHeartShower(5);
+    }, 500);
+});
+</script>
+</body>
+</html>+
